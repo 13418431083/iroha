@@ -2,24 +2,79 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>彩叶 · iroha.loc.cc</title>
-<style>
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-         background: linear-gradient(160deg, #14231c 0%, #274435 55%, #4a7a5c 100%);
-         color:#eef7f0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; text-align:center; }
-  .card { padding: 3rem 2rem; }
-  h1 { font-size: 3rem; margin: 0 0 .5rem; letter-spacing: .3em; }
-  p { opacity:.85; margin:.3rem 0; }
-  .leaf { font-size: 3.5rem; margin-bottom: 1rem; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffb7c5">
+<title>蕾娜的 30 日守护契约 🌸</title>
+<meta name="description" content="和二次元看板娘蕾娜 Rena 一起，用 30 天游戏化打卡养成喝水、早睡、控盐、运动等护肾好习惯。">
+
+<!-- Open Graph：分享到微信 / QQ / X 时的标题与预览图
+     注意：多数平台要求 og:image 为完整 URL，上线后请把 content 改成 https://你的域名/路径/rena.webp -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="蕾娜的 30 日守护契约 🌸">
+<meta property="og:description" content="和看板娘蕾娜一起，30 天游戏化打卡养成护肾好习惯：经验等级、成就徽章、每日惊喜！">
+<meta property="og:image" content="rena.webp">
+<meta property="og:image:alt" content="看板娘蕾娜 Rena">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- 图标（全部相对路径，兼容子路径部署） -->
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+
+<!-- 首屏资源预加载（本地托管，无外部 CDN） -->
+<link rel="preload" href="rena.webp" as="image" type="image/webp">
+<link rel="preload" href="fonts/zcool-kuaile.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div class="card">
-    <div class="leaf">🍃</div>
-    <h1>彩叶</h1>
-    <p>iroha.loc.cc</p>
-    <p>いろはす。</p>
+<body data-view="home">
+<noscript>
+  <div class="noscript">
+    <h1>🌸 蕾娜的 30 日守护契约</h1>
+    <p>本站是一个需要 JavaScript 才能运行的打卡小游戏。请在浏览器设置中启用 JavaScript 后刷新页面～</p>
+    <p>如果已启用仍看到此提示，可能是脚本加载失败，请检查网络后重试。</p>
   </div>
+</noscript>
+<div id="petals" aria-hidden="true"></div>
+
+<div class="app">
+  <!-- 看板娘舞台 -->
+  <aside class="stage" id="stage">
+    <div class="topbar">
+      <div class="lv-badge" id="lvBadge">Lv.1</div>
+      <div class="exp-wrap"><div class="exp-bar" id="expBar"></div><span id="expText"></span></div>
+      <div class="coins" id="coins">🪙 0</div>
+    </div>
+    <div class="bubble" id="bubble" aria-live="polite">……</div>
+    <div class="rena" id="rena" role="button" tabindex="0" aria-label="戳一戳蕾娜"></div>
+    <div class="form-name" id="formName"></div>
+    <div class="wardrobe" id="wardrobe" role="group" aria-label="快速换装"></div>
+    <div class="genki">
+      <span>元气</span>
+      <div class="genki-bar"><div id="genkiBar"></div></div>
+      <span id="genkiText">0%</span>
+    </div>
+  </aside>
+
+  <main class="content">
+    <nav class="tabbar" id="tabbar">
+      <button data-tab="home" class="active"><i>🏠</i><span>首页</span></button>
+      <button data-tab="tasks"><i>📜</i><span>任务</span></button>
+      <button data-tab="map"><i>🗺️</i><span>旅程</span></button>
+      <button data-tab="ach"><i>🏆</i><span>成就</span></button>
+      <button data-tab="me"><i>🎀</i><span>我的</span></button>
+    </nav>
+    <section id="view"></section>
+  </main>
+</div>
+
+<div class="modal-mask" id="modal"><div class="modal" id="modalBox" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<div id="toasts"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script src="data.js"></script>
+<script src="voice-map-ja.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
